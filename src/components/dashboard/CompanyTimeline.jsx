@@ -1,5 +1,6 @@
 import { CalendarClock, ChevronDown, FileText } from 'lucide-react'
 import { formatDate, formatFinancialYear, formatFilingType, getAccountSummary } from './formatters.js'
+import { FilingDetails } from './FilingDetails.jsx'
 
 function TimelineEvent({ filing }) {
   const { source } = filing
@@ -17,13 +18,17 @@ function TimelineEvent({ filing }) {
           )}
         </div>
         <h3>{formatFilingType(source.form)}</h3>
-        <p className="timeline-summary">{getAccountSummary(source)}</p>
+        <p className="timeline-summary">
+          {getAccountSummary(source, filing.derived.financialsInr)}
+        </p>
         <details className="disclosure timeline-disclosure">
-          <summary>
-            Filing {source.id}
+          <summary
+            aria-label={`View details for ${formatFilingType(source.form)} filing ${source.id ?? 'without an ID'}`}
+          >
+            View event details
             <ChevronDown size={14} aria-hidden="true" />
           </summary>
-          <pre className="source-json">{JSON.stringify(source, null, 2)}</pre>
+          <FilingDetails filing={filing} idPrefix="timeline" />
         </details>
       </div>
     </li>

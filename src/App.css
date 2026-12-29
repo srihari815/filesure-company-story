@@ -1072,6 +1072,118 @@
   margin: 8px 0 0 25px;
 }
 
+.filing-disclosure > summary {
+  color: #355a80;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.filing-details-panel {
+  display: grid;
+  gap: 16px;
+  margin-top: 11px;
+  padding: 16px;
+  border: 1px solid #e3eaf2;
+  border-radius: 11px;
+  background: #f8fafc;
+}
+
+.filing-details-section + .filing-details-section {
+  padding-top: 14px;
+  border-top: 1px solid #e5ebf2;
+}
+
+.filing-details-section h3 {
+  margin: 0 0 10px;
+  color: #344a62;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.filing-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 9px;
+  margin: 0;
+}
+
+.filing-detail-field {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 5px;
+  padding: 10px 11px;
+  border: 1px solid #e8edf3;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.filing-detail-field dt {
+  color: #61758b;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.filing-detail-field dd {
+  margin: 0;
+  color: #263c54;
+  font-size: 12px;
+  font-weight: 620;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.filing-financial-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+}
+
+.filing-detail-field .filing-financial-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.filing-financial-value-positive {
+  color: #146b64 !important;
+}
+
+.filing-financial-value-negative {
+  color: #a33a3a !important;
+}
+
+.filing-financial-value-neutral,
+.filing-financial-value-unavailable {
+  color: #344a62 !important;
+}
+
+.filing-financial-status {
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.filing-source-value {
+  color: #61758b;
+  font-size: 10px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.original-source-disclosure {
+  padding-top: 12px;
+  border-top: 1px solid #e5ebf2;
+}
+
+.original-source-disclosure summary {
+  color: #526d89;
+  font-size: 10px;
+  font-weight: 650;
+}
+
 .mobile-cell-label {
   display: none;
 }

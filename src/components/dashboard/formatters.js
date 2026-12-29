@@ -1,10 +1,12 @@
-export function formatDate(isoDate) {
+import { formatFinancialAmount } from '../../domain/filings/formatFinancialAmount.js'
+
+export function formatDate(isoDate, { month = 'short' } = {}) {
   if (typeof isoDate !== 'string') {
     return 'Date unavailable'
   }
 
-  const [year, month, day] = isoDate.split('-').map(Number)
-  const date = new Date(Date.UTC(year, month - 1, day))
+  const [year, monthNumber, day] = isoDate.split('-').map(Number)
+  const date = new Date(Date.UTC(year, monthNumber - 1, day))
 
   if (Number.isNaN(date.getTime())) {
     return 'Date unavailable'
@@ -12,7 +14,7 @@ export function formatDate(isoDate) {
 
   return new Intl.DateTimeFormat('en-IN', {
     day: '2-digit',
-    month: 'short',
+    month,
     year: 'numeric',
     timeZone: 'UTC',
   }).format(date)
@@ -39,8 +41,12 @@ export function formatFilingType(form) {
   return labels[form] ?? form ?? 'Unknown filing type'
 }
 
-export function getAccountSummary(source) {
+export function getAccountSummary(source, financialsInr) {
   if (source.form === 'Accounts') {
+    if (financialsInr) {
+      return `Revenue ${formatFinancialAmount(financialsInr.revenue) ?? 'not reported'} · Profit ${formatFinancialAmount(financialsInr.profit) ?? 'not reported'}`
+    }
+
     return `Revenue ${source.revenue ?? 'not reported'} ${source.unit ?? ''} · Profit ${source.profit ?? 'not reported'} ${source.unit ?? ''}`
   }
 

@@ -43,3 +43,6 @@ logs/
 
 # The supplied assignment fixture is intentionally included.
 # Keep public/filings.json tracked; it contains no runtime credentials.
+
+.vercel
+.env*

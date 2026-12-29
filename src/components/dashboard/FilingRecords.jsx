@@ -7,6 +7,7 @@ import {
   getAccountSummary,
   getRecordBadges,
 } from './formatters.js'
+import { FilingDetails } from './FilingDetails.jsx'
 
 function RecordBadges({ filing }) {
   const badges = getRecordBadges(filing)
@@ -38,7 +39,9 @@ function FilingRecord({ filing }) {
           </span>
           <div>
             <strong>{formatFilingType(source.form)}</strong>
-            <span className="filing-record-summary">{getAccountSummary(source)}</span>
+            <span className="filing-record-summary">
+              {getAccountSummary(source, filing.derived.financialsInr)}
+            </span>
           </div>
         </div>
         <div className="filing-record-cell filing-record-year">
@@ -60,12 +63,12 @@ function FilingRecord({ filing }) {
       </div>
       <details className="disclosure filing-disclosure">
         <summary
-          aria-label={`Inspect original ${formatFilingType(source.form)} filing ${source.id ?? 'without an ID'}`}
+          aria-label={`View details for ${formatFilingType(source.form)} filing ${source.id ?? 'without an ID'}`}
         >
-          Inspect original filing
+          View filing details
           <ChevronDown size={15} aria-hidden="true" />
         </summary>
-        <pre className="source-json">{JSON.stringify(source, null, 2)}</pre>
+        <FilingDetails filing={filing} idPrefix="register" />
       </details>
     </article>
   )
