@@ -1,8 +1,8 @@
 # FileSure - AI-Powered Company Story Dashboard
 
-- **AI chat share link:** [AI CHAT SHARE LINK NOT AVAILABLE]
+- **AI chat share link:** [https://chatgpt.com/c/6b3260f0-5148-83ee-b13d-e3f19a985d0e](https://chatgpt.com/c/6b3260f0-5148-83ee-b13d-e3f19a985d0e)
 - **GitHub repository:** [srihari815/filesure-company-story](https://github.com/srihari815/filesure-company-story)
-- **Live deployment URL:** [VERCEL DEPLOYMENT URL PENDING]
+- **Live deployment URL:** [https://filesure-company-story-blond.vercel.app/](https://filesure-company-story-blond.vercel.app/)
 - **Company:** Tarangini Packaging Private Limited (fictional; source dataset is synthetic/unverified)
 
 ## Provenance and completeness
