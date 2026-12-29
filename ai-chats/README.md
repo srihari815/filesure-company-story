@@ -1,14 +1,15 @@
-# Conversation export manifest
+# Copilot chat history
 
-This directory is reserved for the complete, original Markdown exports of Chats 01–06.
+## Primary transcript
 
-The exports were not present in the project workspace when this repository preparation was performed. No conversation history has been generated, summarized, or rewritten here. Add the owner's original exports using a consistent naming convention, for example:
+- [FileSure-Project-Chat.md](./FileSure-Project-Chat.md) is the single combined Markdown history. It contains the 8 prompt/final-response pairs from the supplied export and 6 later recorded user/assistant turns, in chronological order.
+  - It preserves user-visible messages, excludes internal reasoning and tool-invocation payloads, and redacts absolute local filesystem paths.
+  - The AI chat share link is unavailable, and a live Vercel deployment has not been verified; placeholders remain in the transcript.
+  - Coverage ends at the last recorded pre-export turn. The request that created the combined file is not included.
 
-- `Chat-01-dataset-analysis.md`
-- `Chat-02-project-architecture.md`
-- `Chat-03-data-loading-validation-normalization.md`
-- `Chat-04-financial-calculations-anomaly-detection.md`
-- `Chat-05-main-dashboard-ui.md`
-- `Chat-06-ui-refinement-accessibility-qa.md`
+## Original source
 
-Before committing exports, review them for credentials, private filesystem paths, or personal details that should not be published. Preserve the original exports separately if any public copies need approved redactions.
+- [chat.json](./chat.json) is the supplied Copilot Chat export and remains unchanged. It contains the original 8 prompt/final-response pairs.
+- The former standalone transcript and topic-organized summary were removed to avoid keeping overlapping Markdown histories. The combined transcript is the primary human-readable record.
+
+No unavailable messages, share links, or deployment URLs have been reconstructed. Add further turns only from actual conversation history.

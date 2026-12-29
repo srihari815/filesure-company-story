@@ -122,4 +122,4 @@ The application has no server-side API requirement. The loader currently request
 - The dashboard is static and client-side. It has no authentication, database, backend, live filing sync, or external AI service.
 - Figures and units are displayed as supplied or deterministically normalized; possible anomalies require human review.
 - The source note does not independently verify the identity status of director-name fields.
-- The `ai-chats/` folder currently contains only an export manifest. Complete original Markdown exports for Chats 01–06 were not present in the workspace and must be added by the owner; no histories have been fabricated or rewritten.
+- The [`ai-chats/`](./ai-chats/) folder contains the original JSON export and one combined chronological Markdown transcript. The transcript includes the 8 source-export pairs and 6 later recorded session turns. See its README for coverage and limitations; unavailable conversations are not reconstructed.
